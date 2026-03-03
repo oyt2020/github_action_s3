@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx Game Server - Pacman Mode</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .game-board {
+            border: 4px solid #2121ff; /* 팩맨 미로 파란색 */
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px #2121ff;
+        }
+        .pacman {
+            width: 0px;
+            height: 0px;
+            border-right: 30px solid transparent;
+            border-top: 30px solid #ffff00;
+            border-left: 30px solid #ffff00;
+            border-bottom: 30px solid #ffff00;
+            border-radius: 30px;
+            margin: 0 auto 20px;
+            animation: chomp 0.2s infinite;
+        }
+        @keyframes chomp {
+            0% { border-right: 30px solid transparent; }
+            50% { border-right: 30px solid #ffff00; }
+            100% { border-right: 30px solid transparent; }
+        }
+        h1 {
+            color: #ffff00;
+            font-size: 3rem;
+            text-shadow: 2px 2px #ff0000;
+            margin-bottom: 10px;
+        }
+        .status {
+            color: #21ff21; /* 고스트 눈 색상 느낌 */
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+        .ghosts {
+            font-size: 2rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-board">
+        <div class="pacman"></div>
+        <h1>PAC-NGINX</h1>
+        <p class="status">READY! SERVER IS ONLINE</p>
+        <div class="ghosts">👻 👻 👻 👻</div>
+    </div>
+</body>
+</html>
